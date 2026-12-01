@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070614" />
+    <meta
+      name="description"
+      content="Glowshard — аркадная рогалик-арена в браузере: волны врагов, босс, апгрейды и ежедневный сид."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <title>Glowshard</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Игровое поле"></canvas>
+
+      <section id="menu" class="screen">
+        <h1>GLOW<span>SHARD</span></h1>
+        <p class="tagline">Арена, волны осколков и босс. Один забег — одна жизнь.</p>
+        <div class="buttons">
+          <button id="play-daily" class="primary">Ежедневный забег</button>
+          <button id="play-free">Свободный забег</button>
+        </div>
+        <p id="daily-info" class="muted"></p>
+        <div class="help">
+          <div>
+            <b>Компьютер</b>
+            <span
+              >WASD / стрелки — движение, мышь — прицел, Space / ПКМ — рывок, P — пауза, M —
+              звук</span
+            >
+          </div>
+          <div>
+            <b>Телефон</b>
+            <span>левый палец — движение, правый — прицел, кнопка в углу — рывок</span>
+          </div>
+        </div>
+        <p id="best-info" class="muted"></p>
+      </section>
+
+      <section id="upgrade" class="screen hidden">
+        <h2>Волна пройдена</h2>
+        <p class="muted">Выберите улучшение (клавиши 1–3)</p>
+        <div id="cards"></div>
+      </section>
+
+      <section id="over" class="screen hidden">
+        <h2>Осколки победили</h2>
+        <p id="over-stats"></p>
+        <p id="over-record" class="record"></p>
+        <div class="buttons">
+          <button id="retry" class="primary">Ещё раз</button>
+          <button id="share">Скопировать результат</button>
+          <button id="to-menu">В меню</button>
+        </div>
+      </section>
+
+      <section id="pause" class="screen hidden">
+        <h2>Пауза</h2>
+        <div class="buttons">
+          <button id="resume" class="primary">Продолжить</button>
+          <button id="pause-menu">В меню</button>
+        </div>
+      </section>
+
+      <button id="mute" aria-label="Звук" title="Звук (M)">♪</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
